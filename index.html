@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bennett Events | Campus Event Hub</title>
+  <meta name="description" content="Discover and register for upcoming technical, workshop, cultural, and seminar events at Bennett University.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bennett Events | Campus Event Hub">
+  <meta property="og:description" content="Discover and register for upcoming technical, workshop, cultural, and seminar events at Bennett University.">
+  <meta property="og:image" content="assets/images/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bennett Events | Campus Event Hub">
+  <meta name="twitter:description" content="Discover and register for upcoming campus events at Bennett University.">
+  <meta name="twitter:image" content="assets/images/social-preview.jpg">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/images/favicon.png" alt="Bennett University Crest" width="28" height="28">
+        <span class="brand-name">Bennett Events</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+        Menu
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Main Navigation">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="events.html">Events</a>
+        <a class="nav-link" href="registration.html">Register</a>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Campus Events at Bennett University</h1>
+          <p>
+            One place to find coding sprints, workshops, seminars, and cultural
+            evenings happening across our Greater Noida campus.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#eventsSection">Browse Events</a>
+            <a class="text-link" href="registration.html">Register Now</a>
+          </div>
+        </div>
+
+        <aside class="campus-slider" aria-label="Bennett University Campus Gallery">
+          <div class="slider-frame">
+            <img id="sliderImage" src="assets/images/campus-block.jpg" alt="A-Block Academic Building - Bennett University">
+          </div>
+          <div class="slider-bar">
+            <h2 class="slider-title" id="sliderTitle">A-Block Academic Building</h2>
+            <div class="slider-controls">
+              <button type="button" class="slider-btn" id="sliderPrev" aria-label="Previous photo">Prev</button>
+              <button type="button" class="slider-btn" id="sliderNext" aria-label="Next photo">Next</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="eventsSection">
+      <div class="container">
+        <div class="section-top">
+          <h2>Upcoming Events</h2>
+          <p class="results-meta" id="resultsCount">6 of 6 events</p>
+        </div>
+
+        <div class="filter-strip">
+          <div class="category-tabs" role="tablist" aria-label="Event Categories">
+            <button type="button" class="filter-tab active" data-category="All">All</button>
+            <button type="button" class="filter-tab" data-category="Technical">Technical</button>
+            <button type="button" class="filter-tab" data-category="Workshop">Workshop</button>
+            <button type="button" class="filter-tab" data-category="Cultural">Cultural</button>
+            <button type="button" class="filter-tab" data-category="Seminar">Seminar</button>
+          </div>
+
+          <div class="search-box">
+            <label for="eventSearch" hidden>Search events</label>
+            <input type="text" id="eventSearch" placeholder="Search events (e.g. coding)...">
+          </div>
+        </div>
+
+        <div class="event-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="eventModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <img class="modal-image" id="modalImage" src="assets/images/campus-block.jpg" alt="">
+      <div class="modal-content">
+        <div class="modal-top">
+          <div>
+            <div class="event-meta-top" id="modalCategory">Category</div>
+            <h2 id="modalTitle" style="margin: 0; font-size: 1.2rem;">Event Title</h2>
+          </div>
+          <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+        </div>
+
+        <ul class="modal-details-list">
+          <li><strong>Date &amp; Time:</strong> <span id="modalDate"></span></li>
+          <li><strong>Venue:</strong> <span id="modalVenue"></span></li>
+          <li><strong>Organizer:</strong> <span id="modalOrganizer"></span></li>
+          <li><strong>Capacity:</strong> <span id="modalSeats"></span></li>
+        </ul>
+
+        <p id="modalDescription"></p>
+        <a class="btn btn-primary" id="modalRegisterLink" href="registration.html">Register for Event</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span>Bennett University &middot; Plot Nos 8&ndash;11, TechZone II, Greater Noida</span>
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="registration.html">Register</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+/* =========================================================
+   Bennett Events - Minimal CSS3
+   High-contrast palette, clean geometric display typography
+   ========================================================= */
+
+:root {
+  --navy: #0a2e5c;
+  --crimson: #9e172b;
+  --crimson-hover: #7d1121;
+  --ink: #1e293b;
+  --ink-secondary: #334155;
+  --bg: #f1f3f5;
+  --surface: #f8f9fa;
+  --border: #cbd5e1;
+  --success-bg: #ecfdf3;
+  --success-border: #6ce9a6;
+  --success-text: #065f46;
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+  --error-text: #991b1b;
+  --font-display: "LEMON MILK", "Montserrat", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --max-width: 1060px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--bg);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3, .brand-name {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  color: var(--navy);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* =========================================================
+   Minimal Header & Navbar
+   ========================================================= */
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-size: 0.96rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.nav-link.active {
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--crimson);
+  color: var(--surface);
+}
+
+.btn-primary:hover {
+  background-color: var(--crimson-hover);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.btn-secondary:hover {
+  background-color: var(--navy);
+  color: var(--surface);
+}
+
+.btn-small {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.74rem;
+}
+
+/* =========================================================
+   Hero Section (Clean Split)
+   ========================================================= */
+.hero {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.hero p {
+  margin: 0 0 1.25rem;
+  color: var(--ink-secondary);
+  font-size: 0.98rem;
+  max-width: 450px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.text-link {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+/* Campus Slider */
+.campus-slider {
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.slider-frame {
+  height: 270px;
+  background-color: #e2e8f0;
+}
+
+.slider-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider-bar {
+  padding: 0.7rem 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.slider-title {
+  margin: 0;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+}
+
+.slider-controls {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.slider-btn {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.slider-btn:hover {
+  border-color: var(--navy);
+  background-color: var(--surface);
+}
+
+/* =========================================================
+   Page Banner & Sections
+   ========================================================= */
+.page-banner {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 0;
+}
+
+.page-banner h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.75rem;
+  text-transform: uppercase;
+}
+
+.page-banner p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.section {
+  padding: 1.75rem 0;
+}
+
+.section-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-top h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+.results-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+/* =========================================================
+   Minimal Filter Strip
+   ========================================================= */
+.filter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.filter-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.35rem 0;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.filter-tab:hover {
+  color: var(--navy);
+}
+
+.filter-tab.active {
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
+}
+
+.search-box {
+  display: flex;
+  gap: 0.5rem;
+  flex: 0 1 300px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--ink);
+  background-color: var(--surface);
+}
+
+.search-box input:focus {
+  outline: 2px solid var(--navy);
+  outline-offset: -1px;
+}
+
+/* =========================================================
+   Event Cards Grid (2-Column Editorial Layout)
+   ========================================================= */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.event-card {
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background-color: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.event-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background-color: #e2e8f0;
+}
+
+.event-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.event-meta-top {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 0.35rem;
+}
+
+.event-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+
+.event-meta {
+  margin: 0 0 0.55rem;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.event-summary {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+  flex: 1;
+}
+
+.event-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.event-actions .btn {
+  flex: 1;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--border);
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--ink-secondary);
+  background-color: var(--surface);
+}
+
+/* =========================================================
+   Forms & Cards (Registration / About)
+   ========================================================= */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.35rem;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+
+.form-group {
+  margin-bottom: 0.9rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.58rem 0.75rem;
+  border: 1px solid var(--border);
+  font-size: 0.94rem;
+  font-family: inherit;
+  color: var(--ink);
+  background-color: var(--bg);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--navy);
+  outline-offset: -1px;
+}
+
+.field-error {
+  display: block;
+  min-height: 1em;
+  font-size: 0.8rem;
+  color: var(--error-text);
+  margin-top: 0.2rem;
+}
+
+.input-invalid {
+  border-color: var(--error-text) !important;
+}
+
+.alert {
+  padding: 0.8rem 0.95rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+}
+
+.alert-success {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.alert-error {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-text);
+}
+
+.saved-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.85rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.saved-item {
+  border: 1px solid var(--border);
+  padding: 0.8rem;
+  background-color: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.saved-item h3 {
+  margin: 0 0 0.2rem;
+  font-size: 0.9rem;
+}
+
+.saved-item p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.university-banner {
+  border: 1px solid var(--border);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  background-color: var(--surface);
+}
+
+.university-banner img {
+  max-height: 70px;
+  width: auto;
+  margin: 0 auto;
+}
+
+.venue-list {
+  padding-left: 1.15rem;
+  margin: 0.75rem 0 0;
+  color: var(--ink-secondary);
+}
+
+.venue-list li + li {
+  margin-top: 0.45rem;
+}
+
+/* =========================================================
+   Event Details Modal
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 46, 92, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 200;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-dialog {
+  background-color: var(--surface);
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+}
+
+.modal-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.modal-content {
+  padding: 1.25rem;
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.modal-close {
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--ink);
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-details-list {
+  list-style: none;
+  padding: 0.8rem;
+  margin: 0.85rem 0;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.modal-details-list li + li {
+  margin-top: 0.35rem;
+}
+
+/* =========================================================
+   Minimal Footer
+   ========================================================= */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  padding: 1.25rem 0;
+  margin-top: 1.25rem;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer-links a {
+  color: var(--navy);
+  font-weight: 500;
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+@media (max-width: 900px) {
+  .hero-grid,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 58px;
+    left: 0;
+    right: 0;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .event-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
